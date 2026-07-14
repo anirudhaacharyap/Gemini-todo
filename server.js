@@ -246,7 +246,7 @@ function safePath(urlPath) {
   return full;
 }
 
-const server = http.createServer(async (req, res) => {
+async function requestListener(req, res) {
   const url = new URL(req.url || "/", `http://${HOST}:${PORT}`);
 
   if (req.method === "GET" && url.pathname === "/api/status") {
@@ -290,28 +290,35 @@ const server = http.createServer(async (req, res) => {
     const ext = path.extname(filePath).toLowerCase();
     send(res, 200, data, MIME[ext] || "application/octet-stream");
   });
-});
+}
 
-server.on("error", (err) => {
-  if (err && err.code === "EADDRINUSE") {
-    console.error(`\nPort ${PORT} is already in use.`);
-    console.error("Fix (PowerShell):");
-    console.error(
-      `  Get-NetTCPConnection -LocalPort ${PORT} | Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object { Stop-Process -Id $_ -Force }`
+// Vercel serverless entry — do not call listen() on Vercel
+module.exports = requestListener;
+
+if (!process.env.VERCEL) {
+  const server = http.createServer(requestListener);
+
+  server.on("error", (err) => {
+    if (err && err.code === "EADDRINUSE") {
+      console.error(`\nPort ${PORT} is already in use.`);
+      console.error("Fix (PowerShell):");
+      console.error(
+        `  Get-NetTCPConnection -LocalPort ${PORT} | Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object { Stop-Process -Id $_ -Force }`
+      );
+      console.error(`Or set a free port in .env, e.g. PORT=5174\n`);
+      process.exit(1);
+    }
+    throw err;
+  });
+
+  server.listen(PORT, HOST, () => {
+    const keys = collectKeys().length;
+    console.log(`ZenTask AI → http://${HOST}:${PORT}`);
+    console.log(`Provider: Sarvam · model: ${MODEL}`);
+    console.log(
+      keys
+        ? `Sarvam keys loaded: ${keys}`
+        : "⚠ No SARVAM_API_KEY in .env — AI routes will fail until you add one."
     );
-    console.error(`Or set a free port in .env, e.g. PORT=5174\n`);
-    process.exit(1);
-  }
-  throw err;
-});
-
-server.listen(PORT, HOST, () => {
-  const keys = collectKeys().length;
-  console.log(`ZenTask AI → http://${HOST}:${PORT}`);
-  console.log(`Provider: Sarvam · model: ${MODEL}`);
-  console.log(
-    keys
-      ? `Sarvam keys loaded: ${keys}`
-      : "⚠ No SARVAM_API_KEY in .env — AI routes will fail until you add one."
-  );
-});
+  });
+}
