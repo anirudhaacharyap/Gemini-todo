@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZenTask AI - Home Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Neumorphic Utilities */
+        .neumorphic-recessed {
+            box-shadow: inset 1px 1px 2px #D1D9E6, inset -1px -1px 2px #FFFFFF;
+        }
+        .dark .neumorphic-recessed {
+            box-shadow: inset 2px 2px 4px rgba(0,0,0,0.4), inset -2px -2px 4px rgba(255,255,255,0.05);
+        }
+        
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0px 20px 40px rgba(0,0,0,0.04);
+        }
+        
+        .dark .glass-panel {
+            background-color: rgba(239, 236, 248, 0.7); /* surface-container */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ai-pulse-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            border-radius: 50%;
+            background: rgba(70, 72, 212, 0.1); /* primary */
+            filter: blur(30px);
+            z-index: -1;
+            animation: pulse 4s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; }
+        }
+        
+        body {
+            background-color: #F0F2F5;
+        }
+        .dark body {
+            background-color: #1b1b23; /* on-background for dark mode base */
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#494bd6",
+                        "on-primary-container": "#fffbff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdcc5",
+                        "tertiary-container": "#b55d00",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "on-primary-fixed": "#07006c",
+                        "surface-container-low": "#f5f2fe",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e1e0ff",
+                        "outline-variant": "#c7c4d7",
+                        "outline": "#767586",
+                        "secondary": "#575992",
+                        "on-secondary-container": "#494b83",
+                        "surface-bright": "#fcf8ff",
+                        "surface": "#fcf8ff",
+                        "on-surface": "#1b1b23",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f2effb",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#13144a",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "on-tertiary-fixed": "#301400",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e4e1ed",
+                        "surface-container": "#efecf8",
+                        "on-background": "#1b1b23",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#6063ee",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-variant": "#e4e1ed",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-high": "#e9e6f3",
+                        "on-surface-variant": "#464554",
+                        "secondary-fixed": "#e1e0ff",
+                        "on-secondary-fixed-variant": "#404178",
+                        "inverse-primary": "#c0c1ff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "tertiary": "#904900",
+                        "surface-dim": "#dbd8e4",
+                        "inverse-surface": "#303038",
+                        "secondary-container": "#bdbefe",
+                        "background": "#fcf8ff",
+                        "primary": "#4648d4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "24px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "stack-gap": "16px",
+                        "container-margin": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface antialiased flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-white/70 dark:bg-surface-container/70 backdrop-blur-xl fixed top-0 w-full z-50 border-b border-white/30 dark:border-white/10 shadow-[0px_20px_40px_rgba(0,0,0,0.04)] flex items-center justify-between px-card-padding h-16">
+<div class="flex items-center gap-4 hover:opacity-80 transition-opacity active:scale-95 duration-200 cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">bubble_chart</span>
+<h1 class="font-display-lg text-title-md tracking-tighter text-primary dark:text-primary-fixed">ZenTask AI</h1>
+</div>
+<!-- Desktop Nav Cluster (hidden on mobile) -->
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant font-medium font-body-md text-body-md hover:opacity-80 transition-opacity" href="#">Focus</a>
+<a class="text-primary font-bold font-body-md text-body-md hover:opacity-80 transition-opacity" href="#">Tasks</a>
+<a class="text-on-surface-variant font-medium font-body-md text-body-md hover:opacity-80 transition-opacity" href="#">Brief</a>
+<a class="text-on-surface-variant font-medium font-body-md text-body-md hover:opacity-80 transition-opacity" href="#">Chat</a>
+</nav>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-label-sm text-label-sm shadow-sm cursor-pointer hover:opacity-80 transition-opacity">
+            SP
+        </div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow pt-24 pb-24 md:pb-12 px-container-margin md:px-0 max-w-[1200px] w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left Column: Briefing & High Priority -->
+<div class="md:col-span-8 flex flex-col gap-stack-gap">
+<!-- Welcome Header -->
+<div class="mb-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">Good Morning, Student.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Your cognitive load is optimal. 3 critical tasks pending.</p>
+</div>
+<!-- AI Daily Briefing Card (Glassmorphic with Pulse) -->
+<section class="glass-panel rounded-xl p-card-padding relative overflow-hidden group">
+<div class="ai-pulse-ring"></div>
+<div class="flex items-center justify-between mb-4 relative z-10">
+<div class="flex items-center gap-2 text-primary dark:text-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h3 class="font-title-md text-title-md">AI Daily Briefing</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline px-3 py-1 bg-white/50 dark:bg-surface-container-highest/50 rounded-full">Updated 5m ago</span>
+</div>
+<div class="relative z-10 space-y-4">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                        Your focus span indicates peak performance for the next 2 hours. I recommend tackling the <strong class="text-primary font-semibold">Advanced Calculus Problem Set</strong> immediately.
+                    </p>
+<div class="flex gap-4 items-center pt-2">
+<button class="bg-primary text-white font-label-sm text-label-sm px-6 py-3 rounded-lg hover:opacity-90 active:scale-95 transition-all">
+                            Start Deep Work Session
+                        </button>
+<button class="glass-panel text-primary dark:text-primary-fixed font-label-sm text-label-sm px-6 py-3 rounded-lg hover:bg-white/40 dark:hover:bg-surface-container-highest/40 active:scale-95 transition-all">
+                            Review Schedule
+                        </button>
+</div>
+</div>
+</section>
+<!-- Task Categories Bento -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-gap mt-8">
+<!-- Category: Academic -->
+<div class="glass-panel rounded-xl p-card-padding flex flex-col h-full">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-title-md text-title-md text-on-surface">Academic Core</h4>
+<span class="material-symbols-outlined text-outline">school</span>
+</div>
+<div class="space-y-3 flex-grow">
+<!-- Task Item -->
+<div class="group flex items-start gap-3 p-2 -mx-2 rounded-lg hover:bg-white/30 dark:hover:bg-surface-container-highest/30 transition-colors cursor-pointer">
+<div class="w-5 h-5 rounded border-2 border-primary flex-shrink-0 mt-0.5"></div>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Draft Thesis Intro</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Due Today • Literature Review</p>
+</div>
+</div>
+<!-- Task Item -->
+<div class="group flex items-start gap-3 p-2 -mx-2 rounded-lg hover:bg-white/30 dark:hover:bg-surface-container-highest/30 transition-colors cursor-pointer">
+<div class="w-5 h-5 rounded border-2 border-outline-variant flex-shrink-0 mt-0.5"></div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Read Chapters 4-5</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Cognitive Psychology</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Category: Logistics -->
+<div class="glass-panel rounded-xl p-card-padding flex flex-col h-full">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-title-md text-title-md text-on-surface">Logistics</h4>
+<span class="material-symbols-outlined text-outline">inventory_2</span>
+</div>
+<div class="space-y-3 flex-grow">
+<!-- Task Item -->
+<div class="group flex items-start gap-3 p-2 -mx-2 rounded-lg hover:bg-white/30 dark:hover:bg-surface-container-highest/30 transition-colors cursor-pointer">
+<div class="w-5 h-5 rounded border-2 border-outline-variant flex-shrink-0 mt-0.5"></div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Email Prof. Davis</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Re: Lab Equipment</p>
+</div>
+</div>
+<!-- Task Item -->
+<div class="group flex items-start gap-3 p-2 -mx-2 rounded-lg hover:bg-white/30 dark:hover:bg-surface-container-highest/30 transition-colors cursor-pointer">
+<div class="w-5 h-5 rounded border-2 border-outline-variant flex-shrink-0 mt-0.5"></div>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Renew Library Books</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Context & Metrics -->
+<div class="md:col-span-4 flex flex-col gap-stack-gap">
+<!-- Quick Add Input (Neumorphic Recessed) -->
+<div class="glass-panel rounded-xl p-4">
+<div class="neumorphic-recessed rounded-lg bg-surface flex items-center px-4 py-3 focus-within:ring-1 focus-within:ring-primary transition-all">
+<span class="material-symbols-outlined text-outline mr-2">add</span>
+<input class="bg-transparent border-none outline-none w-full font-body-md text-body-md text-on-surface placeholder-outline-variant" placeholder="Capture a thought..." type="text"/>
+</div>
+</div>
+<!-- Cognitive Load Metric -->
+<div class="glass-panel rounded-xl p-card-padding">
+<h4 class="font-title-md text-title-md text-on-surface mb-6">Cognitive Load</h4>
+<div class="flex items-end gap-4 mb-2">
+<span class="font-display-lg text-display-lg text-primary leading-none">65%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant pb-2">Optimal Zone</span>
+</div>
+<!-- Neumorphic Progress Track -->
+<div class="h-2 rounded-full neumorphic-recessed bg-surface w-full overflow-hidden mt-4">
+<div class="h-full bg-primary rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<!-- Ambient Visualization -->
+<div class="glass-panel rounded-xl overflow-hidden relative h-48 flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/5 dark:bg-primary-container/10"></div>
+<p class="font-label-sm text-label-sm text-outline z-10">Data Visualization Space</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-surface-container fixed bottom-0 w-full rounded-t-xl shadow-[inset_1px_1px_2px_#D1D9E6,inset_-1px_-1px_2px_#FFFFFF] dark:shadow-none shadow-lg z-50 flex justify-around items-center px-4 py-3 pb-6">
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1">target</span>
+<span class="font-label-sm text-label-sm">Focus</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary/10 dark:bg-primary-container text-primary dark:text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">list_alt</span>
+<span class="font-label-sm text-label-sm">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1">auto_awesome</span>
+<span class="font-label-sm text-label-sm">Brief</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1">forum</span>
+<span class="font-label-sm text-label-sm">Chat</span>
+</a>
+</nav>
+</body></html>

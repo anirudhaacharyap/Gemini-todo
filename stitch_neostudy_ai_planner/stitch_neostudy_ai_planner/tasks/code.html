@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZenTask AI - Task Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#494bd6",
+                        "on-primary-container": "#fffbff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdcc5",
+                        "tertiary-container": "#b55d00",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "on-primary-fixed": "#07006c",
+                        "surface-container-low": "#f5f2fe",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e1e0ff",
+                        "outline-variant": "#c7c4d7",
+                        "outline": "#767586",
+                        "secondary": "#575992",
+                        "on-secondary-container": "#494b83",
+                        "surface-bright": "#fcf8ff",
+                        "surface": "#fcf8ff",
+                        "on-surface": "#1b1b23",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f2effb",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#13144a",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "on-tertiary-fixed": "#301400",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e4e1ed",
+                        "surface-container": "#efecf8",
+                        "on-background": "#1b1b23",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#6063ee",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-variant": "#e4e1ed",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-high": "#e9e6f3",
+                        "on-surface-variant": "#464554",
+                        "secondary-fixed": "#e1e0ff",
+                        "on-secondary-fixed-variant": "#404178",
+                        "inverse-primary": "#c0c1ff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "tertiary": "#904900",
+                        "surface-dim": "#dbd8e4",
+                        "inverse-surface": "#303038",
+                        "secondary-container": "#bdbefe",
+                        "background": "#fcf8ff",
+                        "primary": "#4648d4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-padding": "24px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "stack-gap": "16px",
+                        "container-margin": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F0F2F5; /* Base Layer Canvas */
+        }
+        
+        /* Neumorphic Utilities */
+        .neumorphic-recessed {
+            box-shadow: inset 1px 1px 2px #D1D9E6, inset -1px -1px 2px #FFFFFF;
+            background-color: #F0F2F5;
+        }
+        
+        .neumorphic-elevated {
+            box-shadow: 4px 4px 10px #D1D9E6, -4px -4px 10px #FFFFFF;
+            background-color: #F0F2F5;
+        }
+
+        /* Glassmorphic Utilities */
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0px 20px 40px rgba(0,0,0,0.04);
+        }
+
+        .glass-chip-active {
+            background-color: rgba(70, 72, 212, 0.1); /* Indigo 10% */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(70, 72, 212, 0.2);
+        }
+
+        .glass-chip-inactive {
+            background-color: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* AI Pulse Glow */
+        .ai-pulse-glow {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(70, 72, 212, 0.15);
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: -1;
+            animation: pulse-slow 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulse-slow {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+        
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface font-body-md antialiased min-h-screen flex flex-col pt-16 md:pt-24 pb-24 md:pb-0">
+<!-- TopAppBar (JSON) -->
+<header class="fixed top-0 w-full z-50 bg-white/70 dark:bg-surface-container/70 backdrop-blur-xl border-b border-white/30 dark:border-white/10 shadow-[0px_20px_40px_rgba(0,0,0,0.04)] hidden md:flex items-center justify-between px-card-padding h-16 transition-all duration-300">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" style="font-variation-settings: 'FILL' 1;">bubble_chart</span>
+<h1 class="font-display-lg text-display-lg tracking-tighter text-primary dark:text-primary-fixed leading-none">ZenTask AI</h1>
+</div>
+<!-- Desktop Nav Cluster -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant font-medium hover:opacity-80 transition-opacity" href="#">Focus</a>
+<a class="text-primary font-bold active:scale-95 transition-transform duration-200" href="#">Tasks</a>
+<a class="text-on-surface-variant font-medium hover:opacity-80 transition-opacity" href="#">Brief</a>
+<a class="text-on-surface-variant font-medium hover:opacity-80 transition-opacity" href="#">Chat</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden border border-outline-variant/30 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist portrait photo of a focused university student. The lighting is bright and even, typical of a high-end design system avatar. The background is a stark, solid white to seamlessly blend with a light-mode UI. The student wears simple, modern clothing in neutral tones. Shot with a sharp, professional lens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlu5Xh91iLGFuZknSmsc_3pO_t24b0SV4N2clDn3D7ZNhW2ZRf0sa_ASUl1nfU-INutViKNmNI5NLQmpcRXpzbB2n6IQo-NKwucVVDTzOBuRJbFVbJAqJbMxzRjFFsD5dSMA8B-dprNJ4DWUVPPcHcidvvYe0cojpNSI8ED4Hs_6jE-hXLlhtUkbaEzbhEel22U3-2RuC6zHlAaw8X4Jd18GSvpFX3B5bN5gB57RTuma0R3T3Rt012CDiXfbPqKW9D9411fiNnqXcu"/>
+</div>
+</div>
+</header>
+<!-- Mobile Top Header (Fallback for when TopAppBar is desktop only in shell logic, but we need branding) -->
+<div class="md:hidden fixed top-0 w-full z-40 glass-panel px-6 h-16 flex items-center justify-between border-b-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">bubble_chart</span>
+<h1 class="font-title-md text-title-md font-bold text-primary tracking-tight">ZenTask AI</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist portrait photo of a focused university student. The lighting is bright and even, typical of a high-end design system avatar. The background is a stark, solid white to seamlessly blend with a light-mode UI. The student wears simple, modern clothing in neutral tones. Shot with a sharp, professional lens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa1i_dHFCWervvYNjWP0N_rbpiA2n-nbGRZ3jHO1jF1QlDE-cNOUgweLLvcDQAB5l5B76PMkMlo-J_ypXtwwr98P8S-h64aUNTylR0t_VJoCkme1NlfXD3qTVQdP4Oryivs7jtBMDniu_11NmGZK6Hl8MS2kjGK-yGmSCwGBNL2bQS2YjxtjmsIwLLOihYcT82eUZ0xq6PIhJnWu5Z0_fAcVvoTDz0nHQ6WYeCBBGGYjISHccb-YB_Fk-nMsP2WeMl5ufx3fsuCvm_"/>
+</div>
+</div>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex justify-center w-full">
+<div class="w-full max-w-[1200px] px-[32px] md:px-gutter mx-auto flex flex-col gap-stack-gap md:gap-[48px] mt-8">
+<!-- Page Header Area -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-4 relative">
+<!-- AI Pulse Decorator -->
+<div class="ai-pulse-glow top-[-20px] left-[-20px]"></div>
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Morning Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">AI has prioritized 3 deep-work blocks for today.</p>
+</div>
+<button class="bg-primary text-white font-label-sm text-label-sm px-6 py-3 rounded-full hover:opacity-90 transition-opacity active:scale-95 flex items-center gap-2 shadow-[0_4px_14px_0_rgba(70,72,212,0.39)]">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Task
+                </button>
+</section>
+<!-- Glass Category Filters -->
+<section class="flex gap-3 overflow-x-auto pb-4 scroll-smooth hide-scrollbar">
+<button class="glass-chip-active text-primary font-label-sm text-label-sm px-5 py-2 rounded-full whitespace-nowrap flex items-center gap-2 transition-all">
+                    All Tasks
+                </button>
+<button class="glass-chip-inactive text-on-surface-variant font-label-sm text-label-sm px-5 py-2 rounded-full whitespace-nowrap flex items-center gap-2 hover:bg-white/60 transition-all">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+                    Research
+                </button>
+<button class="glass-chip-inactive text-on-surface-variant font-label-sm text-label-sm px-5 py-2 rounded-full whitespace-nowrap flex items-center gap-2 hover:bg-white/60 transition-all">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                    Writing
+                </button>
+<button class="glass-chip-inactive text-on-surface-variant font-label-sm text-label-sm px-5 py-2 rounded-full whitespace-nowrap flex items-center gap-2 hover:bg-white/60 transition-all">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                    Admin
+                </button>
+</section>
+<!-- Bento Grid Layout for Tasks -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-stack-gap md:gap-gutter">
+<!-- Priority AI Recommendation (Spans 8 cols on desktop) -->
+<article class="glass-panel rounded-xl p-card-padding md:col-span-8 flex flex-col justify-between relative overflow-hidden group hover:shadow-[0px_25px_50px_rgba(0,0,0,0.06)] transition-shadow duration-300">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-8 -mt-8 pointer-events-none"></div>
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+                            AI Priority
+                        </div>
+<button class="text-outline-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="mb-8 z-10">
+<h3 class="font-title-md text-title-md text-on-surface mb-2 group-hover:text-primary transition-colors">Thesis Literature Review: Cognitive Load</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Synthesize 5 recent papers on working memory capacity and its impact on interface design efficiency.</p>
+</div>
+<div class="flex items-center justify-between z-10 mt-auto">
+<div class="flex items-center gap-4 text-sm text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>120 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>High Energy</span>
+</div>
+</div>
+<!-- Neumorphic Recessed Play Button -->
+<button class="w-12 h-12 rounded-full neumorphic-recessed flex items-center justify-center text-primary hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</article>
+<!-- Quick Stats / Progress (Spans 4 cols on desktop) -->
+<aside class="glass-panel rounded-xl p-card-padding md:col-span-4 flex flex-col justify-between">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Daily Flow</h3>
+<span class="material-symbols-outlined text-outline">insights</span>
+</div>
+<div class="flex-grow flex flex-col justify-center items-center py-4">
+<div class="relative w-32 h-32 flex items-center justify-center">
+<!-- SVG Circular Progress using recessed/elevated tricks -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="neumorphic-recessed opacity-50" cx="50" cy="50" fill="none" r="40" stroke="#e4e1ed" stroke-width="8"></circle>
+<circle class="drop-shadow-sm transition-all duration-1000 ease-out" cx="50" cy="50" fill="none" r="40" stroke="#4648d4" stroke-dasharray="251.2" stroke-dashoffset="80" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-title-md text-title-md font-bold text-on-surface">68%</span>
+</div>
+</div>
+</div>
+<div class="mt-4 text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">2h 15m remaining in peak focus window.</p>
+</div>
+</aside>
+<!-- Standard Task Cards (Span 4 cols each) -->
+<article class="glass-panel rounded-xl p-card-padding md:col-span-4 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div class="w-2 h-2 mt-2 rounded-full bg-secondary"></div>
+<button class="text-outline-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</button>
+</div>
+<h4 class="font-title-md text-[18px] text-on-surface mb-2 leading-tight">Draft Introduction Chapter</h4>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-6 line-clamp-2">Outline the core thesis statement and methodology overview.</p>
+<div class="mt-auto flex justify-between items-center text-outline text-[13px]">
+<span>Today, 2:00 PM</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant border border-white"></div>
+</div>
+</div>
+</article>
+<article class="glass-panel rounded-xl p-card-padding md:col-span-4 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div class="w-2 h-2 mt-2 rounded-full bg-tertiary-container"></div>
+<button class="text-outline-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</button>
+</div>
+<h4 class="font-title-md text-[18px] text-on-surface mb-2 leading-tight">Review Peer Feedback</h4>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-6 line-clamp-2">Incorporate notes from study group on the HCI wireframes.</p>
+<div class="mt-auto flex justify-between items-center text-outline text-[13px]">
+<span>Tomorrow</span>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-[16px]">attachment</span>
+<span>2</span>
+</div>
+</div>
+</article>
+<article class="glass-panel rounded-xl p-card-padding md:col-span-4 flex flex-col opacity-60">
+<div class="flex justify-between items-start mb-4">
+<div class="w-2 h-2 mt-2 rounded-full bg-outline"></div>
+<button class="text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+</div>
+<h4 class="font-title-md text-[18px] text-on-surface mb-2 leading-tight line-through">Email Advisor</h4>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-6 line-clamp-2">Send draft for review before Friday meeting.</p>
+<div class="mt-auto flex justify-between items-center text-outline text-[13px]">
+<span>Completed</span>
+</div>
+</article>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (JSON) - Mobile Only -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-6 bg-surface dark:bg-surface-container rounded-t-xl shadow-lg border-none shadow-[inset_1px_1px_2px_#D1D9E6,inset_-1px_-1px_2px_#FFFFFF] dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">target</span>
+<span class="font-label-sm text-label-sm">Focus</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary/10 dark:bg-primary-container text-primary dark:text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" style="font-variation-settings: 'FILL' 1;">list_alt</span>
+<span class="font-label-sm text-label-sm font-bold">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">auto_awesome</span>
+<span class="font-label-sm text-label-sm">Brief</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">forum</span>
+<span class="font-label-sm text-label-sm">Chat</span>
+</a>
+</nav>
+<script>
+        // Simple JS for interaction demonstration
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', function() {
+                this.classList.add('scale-95');
+            });
+            btn.addEventListener('mouseup', function() {
+                this.classList.remove('scale-95');
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.classList.remove('scale-95');
+            });
+        });
+    </script>
+</body></html>

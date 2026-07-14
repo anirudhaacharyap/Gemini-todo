@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZenTask AI - Chat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-tint": "#494bd6",
+                        "on-primary-container": "#fffbff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdcc5",
+                        "tertiary-container": "#b55d00",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "on-primary-fixed": "#07006c",
+                        "surface-container-low": "#f5f2fe",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e1e0ff",
+                        "outline-variant": "#c7c4d7",
+                        "outline": "#767586",
+                        "secondary": "#575992",
+                        "on-secondary-container": "#494b83",
+                        "surface-bright": "#fcf8ff",
+                        "surface": "#fcf8ff",
+                        "on-surface": "#1b1b23",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f2effb",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#13144a",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "on-tertiary-fixed": "#301400",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e4e1ed",
+                        "surface-container": "#efecf8",
+                        "on-background": "#1b1b23",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#6063ee",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-variant": "#e4e1ed",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-high": "#e9e6f3",
+                        "on-surface-variant": "#464554",
+                        "secondary-fixed": "#e1e0ff",
+                        "on-secondary-fixed-variant": "#404178",
+                        "inverse-primary": "#c0c1ff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "tertiary": "#904900",
+                        "surface-dim": "#dbd8e4",
+                        "inverse-surface": "#303038",
+                        "secondary-container": "#bdbefe",
+                        "background": "#fcf8ff",
+                        "primary": "#4648d4"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "card-padding": "24px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "stack-gap": "16px",
+                        "container-margin": "32px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.04em", fontWeight: "700" }],
+                        "title-md": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "headline-lg-mobile": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        body {
+            background-color: #F0F2F5; /* Base canvas */
+        }
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.04);
+        }
+        .neumorphic-recessed {
+            background-color: #F0F2F5;
+            box-shadow: inset 1px 1px 2px #D1D9E6, inset -1px -1px 2px #FFFFFF;
+        }
+        .neumorphic-elevated {
+            background-color: #F0F2F5;
+            box-shadow: 4px 4px 10px #D1D9E6, -4px -4px 10px #FFFFFF;
+        }
+        .neumorphic-input:focus {
+            border-color: #4648d4;
+            outline: none;
+        }
+        .ai-pulse-ring {
+            position: absolute;
+            inset: -4px;
+            border-radius: inherit;
+            box-shadow: 0 0 15px 5px rgba(70, 72, 212, 0.15);
+            z-index: -1;
+            animation: pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .is-typing .ai-pulse-ring {
+            opacity: 1;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.15; }
+            50% { transform: scale(1.02); opacity: 0.3; }
+        }
+        /* Custom Scrollbar for Chat Area */
+        .chat-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background-color: rgba(118, 117, 134, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface antialiased min-h-screen flex flex-col pt-16 pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl border-b border-white/30 shadow-[0px_20px_40px_rgba(0,0,0,0.04)] flex items-center justify-between px-card-padding h-16 transition-transform duration-200">
+<div class="flex items-center gap-unit cursor-pointer hover:opacity-80 transition-opacity active:scale-95">
+<span class="material-symbols-outlined text-primary" data-icon="bubble_chart" style="font-variation-settings: 'FILL' 1;">bubble_chart</span>
+<span class="font-display-lg text-display-lg tracking-tighter text-primary">ZenTask AI</span>
+</div>
+<div class="flex items-center">
+<img alt="Student Profile" class="w-8 h-8 rounded-full object-cover border border-white/50 shadow-sm hover:opacity-80 transition-opacity cursor-pointer active:scale-95" data-alt="A small, professional portrait photo of a young student with a calm expression, softly lit against a clean white background, creating a bright, modern light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOvLvdkniOGzKiueUyIj7ObGFNNmjXzSn14hUpRnJ3E5lIDHQ6eoij3_KkKmO9RxFlMIfr2F83J4r8u7cXcNc5Wo-YzcpjOUAYZaebPVzfxpcghC5SqP2xy2ZpimCDYifjW2XEJZ3l5M7d5rx9lbh0ofbtfSo5Z2x10o8H90YzmX-e8HOAAilNk1LT1NcycPkD0CUptoKz4XNitrz9XTT34_w7dSp3TV4_4eIAYuE-tOuQ2t8b4MWaibEe_eh8XTjHFag5pLNqENFL"/>
+</div>
+</header>
+<!-- Main Chat Canvas -->
+<main class="flex-grow flex flex-col md:max-w-4xl md:mx-auto w-full px-container-margin md:px-0 pt-stack-gap h-[calc(100vh-64px)] md:h-[calc(100vh-64px)] relative">
+<!-- Chat History Area -->
+<div class="flex-grow overflow-y-auto chat-scroll flex flex-col gap-stack-gap pb-24 md:pb-32 px-2">
+<!-- Date Divider -->
+<div class="flex justify-center my-4">
+<span class="font-label-sm text-label-sm text-outline px-4 py-1 rounded-full neumorphic-recessed">Today</span>
+</div>
+<!-- AI Message (Glassmorphic) -->
+<div class="flex items-start gap-4 max-w-[85%]">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1 border border-white/50">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="bubble_chart" style="font-variation-settings: 'FILL' 1;">bubble_chart</span>
+</div>
+<div class="glass-panel p-card-padding rounded-xl rounded-tl-sm relative">
+<p class="font-body-md text-body-md text-on-surface">Hello. How can I assist you with your focus session today?</p>
+</div>
+</div>
+<!-- User Message (Neumorphic Recessed) -->
+<div class="flex items-end justify-end gap-4 max-w-[85%] self-end">
+<div class="neumorphic-recessed p-card-padding rounded-xl rounded-br-sm text-on-surface">
+<p class="font-body-md text-body-md">I need to organize my thoughts for the upcoming physics paper. Can we outline the main topics?</p>
+</div>
+</div>
+<!-- AI Message (Glassmorphic with List) -->
+<div class="flex items-start gap-4 max-w-[85%]">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1 border border-white/50">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="bubble_chart" style="font-variation-settings: 'FILL' 1;">bubble_chart</span>
+</div>
+<div class="glass-panel p-card-padding rounded-xl rounded-tl-sm">
+<p class="font-body-md text-body-md text-on-surface mb-stack-gap">Certainly. Based on your syllabus, here is a structured outline for your physics paper:</p>
+<ul class="flex flex-col gap-unit ml-2 border-l-2 border-primary/20 pl-4">
+<li class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                            Introduction to Quantum Mechanics
+                        </li>
+<li class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                            Wave-Particle Duality
+                        </li>
+<li class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                            Schrödinger's Equation Fundamentals
+                        </li>
+</ul>
+<div class="mt-stack-gap flex gap-unit">
+<button class="font-label-sm text-label-sm px-3 py-1.5 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors border border-primary/20">Expand Outline</button>
+<button class="font-label-sm text-label-sm px-3 py-1.5 rounded-full glass-panel text-on-surface-variant hover:text-primary transition-colors">Save to Tasks</button>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex items-end justify-end gap-4 max-w-[85%] self-end">
+<div class="neumorphic-recessed p-card-padding rounded-xl rounded-br-sm text-on-surface">
+<p class="font-body-md text-body-md">That looks good. Let's expand on Wave-Particle Duality first.</p>
+</div>
+</div>
+<!-- AI Typing Indicator -->
+<div class="flex items-start gap-4 max-w-[85%] is-typing">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1 border border-white/50 relative">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="bubble_chart" style="font-variation-settings: 'FILL' 1;">bubble_chart</span>
+</div>
+<div class="glass-panel p-4 rounded-xl rounded-tl-sm flex items-center gap-1 relative">
+<div class="ai-pulse-ring"></div>
+<span class="w-2 h-2 rounded-full bg-primary/40 animate-bounce" style="animation-delay: 0ms;"></span>
+<span class="w-2 h-2 rounded-full bg-primary/60 animate-bounce" style="animation-delay: 150ms;"></span>
+<span class="w-2 h-2 rounded-full bg-primary/80 animate-bounce" style="animation-delay: 300ms;"></span>
+</div>
+</div>
+</div>
+<!-- Input Area (Fixed Bottom on Desktop, Above Nav on Mobile) -->
+<div class="absolute bottom-6 md:bottom-8 left-container-margin right-container-margin md:left-0 md:right-0">
+<div class="glass-panel p-2 rounded-2xl flex items-center gap-2 relative z-10">
+<button class="p-2 text-outline hover:text-primary transition-colors flex-shrink-0 rounded-full hover:bg-primary/5 active:scale-95">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</button>
+<div class="flex-grow relative">
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md text-body-md text-on-surface placeholder:text-outline-variant py-3 px-4 neumorphic-recessed rounded-xl transition-colors duration-200 neumorphic-input" placeholder="Type your message..." type="text"/>
+</div>
+<button class="p-3 bg-primary text-white rounded-xl hover:opacity-90 transition-opacity flex-shrink-0 active:scale-95 shadow-sm">
+<span class="material-symbols-outlined" data-icon="send" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-6 bg-surface rounded-t-xl shadow-[inset_1px_1px_2px_#D1D9E6,inset_-1px_-1px_2px_#FFFFFF]">
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="target">target</span>
+<span class="font-label-sm text-label-sm">Focus</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="list_alt">list_alt</span>
+<span class="font-label-sm text-label-sm">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="Auto_awesome">auto_awesome</span>
+<span class="font-label-sm text-label-sm">Brief</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-full px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="forum" style="font-variation-settings: 'FILL' 1;">forum</span>
+<span class="font-label-sm text-label-sm font-bold">Chat</span>
+</a>
+</nav>
+</body></html>

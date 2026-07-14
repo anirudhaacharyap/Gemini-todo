@@ -1,0 +1,13 @@
+{
+  "name": "student-todo-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZenTask AI — student planner from Stitch screens + Sarvam AI",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  }
+}
